@@ -34,16 +34,15 @@ use App\Http\Controllers\StockMovementController;
 
 Route::middleware('auth')->group(function () {
     // Stock Movement Analysis Routes under inventory
-    Route::prefix('inventory')->group(function () {
-        Route::prefix('stock-movement')->name('inventory.stock-movement.')->group(function () {
-            Route::get('/', [StockMovementController::class, 'index'])->name('index');
-            Route::get('/fast-moving', [StockMovementController::class, 'fastMoving'])->name('fast-moving');
-            Route::get('/slow-moving', [StockMovementController::class, 'slowMoving'])->name('slow-moving');
-            Route::get('/settings', [StockMovementController::class, 'settings'])->name('settings');
-            Route::put('/settings', [StockMovementController::class, 'updateSettings'])->name('settings.update');
-            Route::get('/analyze', [StockMovementController::class, 'analyze'])->name('analyze');
-            Route::get('/export', [StockMovementController::class, 'export'])->name('export');
-        });
+    // Stock Movement Analysis Routes (Independent Menu)
+    Route::prefix('stock-movement')->name('stock-movement.')->group(function () {
+        Route::get('/', [StockMovementController::class, 'index'])->name('index');
+        Route::get('/fast-moving', [StockMovementController::class, 'fastMoving'])->name('fast-moving');
+        Route::get('/slow-moving', [StockMovementController::class, 'slowMoving'])->name('slow-moving');
+        Route::get('/settings', [StockMovementController::class, 'settings'])->name('settings');
+        Route::put('/settings', [StockMovementController::class, 'updateSettings'])->name('settings.update');
+        Route::get('/analyze', [StockMovementController::class, 'analyze'])->name('analyze');
+        Route::get('/export', [StockMovementController::class, 'export'])->name('export');
     });
     
     // Procurement dashboard

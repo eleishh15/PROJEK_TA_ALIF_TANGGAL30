@@ -15,13 +15,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('goods_receipt_items', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('goods_receipt_id')->constrained()->onDelete('cascade');
-            $table->string('product_name');
-            $table->integer('quantity_received');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('goods_receipt_items')) {
+            Schema::create('goods_receipt_items', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('goods_receipt_id')->constrained()->onDelete('cascade');
+                $table->string('product_name');
+                $table->integer('quantity_received');
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void

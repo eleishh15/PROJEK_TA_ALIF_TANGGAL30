@@ -19,20 +19,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('purchase_requests', function (Blueprint $table) {
-            $table->id();
-            // Unique PR number (e.g. PR-0001/MM/YYYY)
-            $table->string('pr_number')->unique();
-            // User who submitted the request
-            $table->foreignId('requested_by')->constrained('users')->onDelete('cascade');
-            // Date the request was submitted
-            $table->date('request_date');
-            // Current status: draft, pending, approved, rejected, cancelled
-            $table->string('status')->default('pending');
-            // Optional description or notes
-            $table->text('description')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('purchase_requests')) {
+            Schema::create('purchase_requests', function (Blueprint $table) {
+                $table->id();
+                // Unique PR number (e.g. PR-0001/MM/YYYY)
+                $table->string('pr_number')->unique();
+                // User who submitted the request
+                $table->foreignId('requested_by')->constrained('users')->onDelete('cascade');
+                // Date the request was submitted
+                $table->date('request_date');
+                // Current status: draft, pending, approved, rejected, cancelled
+                $table->string('status')->default('pending');
+                // Optional description or notes
+                $table->text('description')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

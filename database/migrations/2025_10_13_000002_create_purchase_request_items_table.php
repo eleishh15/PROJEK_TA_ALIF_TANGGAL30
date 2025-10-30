@@ -19,15 +19,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('purchase_request_items', function (Blueprint $table) {
-            $table->id();
-            // Reference back to the parent purchase request
-            $table->foreignId('purchase_request_id')->constrained()->onDelete('cascade');
-            $table->string('product_name');
-            $table->integer('quantity');
-            $table->text('notes')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('purchase_request_items')) {
+            Schema::create('purchase_request_items', function (Blueprint $table) {
+                $table->id();
+                // Reference back to the parent purchase request
+                $table->foreignId('purchase_request_id')->constrained()->onDelete('cascade');
+                $table->string('product_name');
+                $table->integer('quantity');
+                $table->text('notes')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

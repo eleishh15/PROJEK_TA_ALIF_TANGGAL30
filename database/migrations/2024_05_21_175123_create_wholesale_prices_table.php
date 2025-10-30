@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('wholesale_prices', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('item_id')->constrained()->onDelete('cascade');
-            $table->integer('min_qty');
-            $table->integer('price');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('wholesale_prices')) {
+            Schema::create('wholesale_prices', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('item_id')->constrained()->onDelete('cascade');
+                $table->integer('min_qty');
+                $table->integer('price');
+                $table->timestamps();
+            });
+        }
     }
 
     /**

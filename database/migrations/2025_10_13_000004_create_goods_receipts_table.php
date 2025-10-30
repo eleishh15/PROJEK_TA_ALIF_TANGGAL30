@@ -15,22 +15,24 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('goods_receipts', function (Blueprint $table) {
-            $table->id();
-            // Link back to purchase order
-            $table->foreignId('purchase_order_id')->constrained()->onDelete('cascade');
-            // Unique GR number
-            $table->string('gr_number')->unique();
-            // Date goods were received
-            $table->date('receipt_date');
-            // User who created the GRN
-            $table->foreignId('received_by')->constrained('users')->onDelete('cascade');
-            // Status: pending, reviewed
-            $table->string('status')->default('pending');
-            // Additional notes
-            $table->text('notes')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('goods_receipts')) {
+            Schema::create('goods_receipts', function (Blueprint $table) {
+                $table->id();
+                // Link back to purchase order
+                $table->foreignId('purchase_order_id')->constrained()->onDelete('cascade');
+                // Unique GR number
+                $table->string('gr_number')->unique();
+                // Date goods were received
+                $table->date('receipt_date');
+                // User who created the GRN
+                $table->foreignId('received_by')->constrained('users')->onDelete('cascade');
+                // Status: pending, reviewed
+                $table->string('status')->default('pending');
+                // Additional notes
+                $table->text('notes')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void

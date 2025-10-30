@@ -11,15 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('purchase_orders', function (Blueprint $table) {
-            $table->id();
-            $table->string('po_number')->unique();
-            $table->foreignId('supplier_id')->constrained()->onDelete('cascade');
-            $table->date('po_date');
-            $table->string('status')->default('draft');
-            $table->unsignedBigInteger('created_by')->nullable(); // penting untuk menyimpan user pembuat
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('purchase_orders')) {
+            Schema::create('purchase_orders', function (Blueprint $table) {
+                $table->id();
+                $table->string('po_number')->unique();
+                $table->foreignId('supplier_id')->constrained()->onDelete('cascade');
+                $table->date('po_date');
+                $table->string('status')->default('draft');
+                $table->unsignedBigInteger('created_by')->nullable(); // penting untuk menyimpan user pembuat
+                $table->timestamps();
+            });
+        }
 
     }
 

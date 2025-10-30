@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('supplier_products', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('supplier_id')->constrained()->onDelete('cascade');
-            $table->string('product_name');
-            $table->timestamps();
-});
+        if (!Schema::hasTable('supplier_products')) {
+            Schema::create('supplier_products', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('supplier_id')->constrained()->onDelete('cascade');
+                $table->string('product_name');
+                $table->timestamps();
+            });
+        }
 
     }
 

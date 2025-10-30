@@ -11,21 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('transactions', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
-            $table->string('invoice');
-            $table->string('invoice_no');
-            $table->integer('total');
-            $table->integer('discount')->default(0);
-            $table->foreignId('payment_method_id')->nullable()->constrained()->onDelete('cascade');
-            $table->integer('amount')->nullable();
-            $table->integer('change')->default(0);
-            $table->enum('status', ['paid', 'debt'])->default('paid');
-            $table->text('note')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('transactions')) {
+            Schema::create('transactions', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('user_id')->constrained()->onDelete('cascade');
+                $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
+                $table->string('invoice');
+                $table->string('invoice_no');
+                $table->integer('total');
+                $table->integer('discount')->default(0);
+                $table->foreignId('payment_method_id')->nullable()->constrained()->onDelete('cascade');
+                $table->integer('amount')->nullable();
+                $table->integer('change')->default(0);
+                $table->enum('status', ['paid', 'debt'])->default('paid');
+                $table->text('note')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

@@ -11,14 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('purchase_order_items', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('purchase_order_id')->constrained()->onDelete('cascade');
-            $table->foreignId('item_id')->nullable()->constrained()->nullOnDelete();
-            $table->integer('quantity');
-            $table->decimal('unit_price', 12, 2);
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('purchase_order_items')) {
+            Schema::create('purchase_order_items', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('purchase_order_id')->constrained()->onDelete('cascade');
+                $table->foreignId('item_id')->nullable()->constrained()->nullOnDelete();
+                $table->integer('quantity');
+                $table->decimal('unit_price', 12, 2);
+                $table->timestamps();
+            });
+        }
 
 
     }
