@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 22, 2025 at 08:36 PM
+-- Generation Time: Oct 30, 2025 at 12:51 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -92,7 +92,30 @@ INSERT INTO `absences` (`id`, `user_id`, `login_at`, `logout_at`, `created_at`, 
 (130, 12, '20:34:00', NULL, '2025-10-07 13:34:32', '2025-10-07 13:34:32'),
 (131, 12, '17:40:00', '17:47:00', '2025-10-22 10:40:51', '2025-10-22 10:47:54'),
 (132, 18, '17:49:00', '17:50:00', '2025-10-22 10:49:05', '2025-10-22 10:50:00'),
-(133, 12, '17:50:00', NULL, '2025-10-22 10:50:07', '2025-10-22 10:50:07');
+(133, 12, '17:50:00', NULL, '2025-10-22 10:50:07', '2025-10-22 10:50:07'),
+(134, 12, '16:04:00', '16:23:00', '2025-10-29 09:04:40', '2025-10-29 09:23:38'),
+(135, 12, '16:23:00', NULL, '2025-10-29 09:23:56', '2025-10-29 09:23:56'),
+(136, 12, '19:39:00', '20:22:00', '2025-10-29 12:39:48', '2025-10-29 13:22:05'),
+(137, 12, '20:25:00', '20:31:00', '2025-10-29 13:25:32', '2025-10-29 13:31:08'),
+(138, 15, '20:31:00', '20:31:00', '2025-10-29 13:31:13', '2025-10-29 13:31:33'),
+(139, 13, '20:38:00', '20:41:00', '2025-10-29 13:38:29', '2025-10-29 13:41:54'),
+(140, 16, '20:43:00', '20:44:00', '2025-10-29 13:43:50', '2025-10-29 13:44:06'),
+(141, 15, '20:44:00', '20:48:00', '2025-10-29 13:44:15', '2025-10-29 13:48:56'),
+(142, 16, '20:49:00', '20:49:00', '2025-10-29 13:49:06', '2025-10-29 13:49:22'),
+(143, 16, '20:51:00', NULL, '2025-10-29 13:51:41', '2025-10-29 13:51:41'),
+(144, 12, '20:55:00', '20:55:00', '2025-10-29 13:55:44', '2025-10-29 13:55:55'),
+(145, 15, '20:56:00', NULL, '2025-10-29 13:56:10', '2025-10-29 13:56:10'),
+(146, 12, '21:03:00', '21:05:00', '2025-10-29 14:03:44', '2025-10-29 14:05:42'),
+(147, 12, '21:08:00', '21:09:00', '2025-10-29 14:08:26', '2025-10-29 14:09:47'),
+(148, 16, '21:09:00', NULL, '2025-10-29 14:09:58', '2025-10-29 14:09:58'),
+(149, 13, '21:44:00', '21:48:00', '2025-10-29 14:44:37', '2025-10-29 14:48:09'),
+(150, 16, '21:48:00', '22:01:00', '2025-10-29 14:48:16', '2025-10-29 15:01:35'),
+(151, 12, '22:01:00', '22:02:00', '2025-10-29 15:01:44', '2025-10-29 15:02:29'),
+(152, 16, '22:02:00', NULL, '2025-10-29 15:02:38', '2025-10-29 15:02:38'),
+(153, 16, '22:09:00', NULL, '2025-10-29 15:09:35', '2025-10-29 15:09:35'),
+(154, 16, '23:09:00', NULL, '2025-10-29 16:09:52', '2025-10-29 16:09:52'),
+(155, 13, '23:10:00', NULL, '2025-10-29 16:10:09', '2025-10-29 16:10:09'),
+(156, 13, '23:11:00', '23:11:00', '2025-10-29 16:11:05', '2025-10-29 16:11:12');
 
 -- --------------------------------------------------------
 
@@ -275,8 +298,9 @@ CREATE TABLE `items` (
 --
 
 INSERT INTO `items` (`id`, `name`, `code`, `category_id`, `cost_price`, `selling_price`, `stock`, `picture`, `created_at`, `updated_at`) VALUES
-(307, 'Mie Goreng Aceh', 'HVDM6240', 21, 2500, 3500, 46, 'default.png', '2025-09-04 07:22:55', '2025-10-07 04:47:52'),
-(308, 'Mie Goreng Rendang', 'HXVW4621', 21, 2500, 3500, 62, 'default.png', '2025-09-04 07:23:40', '2025-10-07 04:47:52');
+(307, 'Mie Goreng Aceh', 'HVDM6240', 21, 2500, 3500, 100, '1761774444.png', '2025-09-04 07:22:55', '2025-10-29 14:47:24'),
+(308, 'Mie Goreng Rendang', 'HXVW4621', 21, 2500, 3500, 20, '1761774466.png', '2025-09-04 07:23:40', '2025-10-29 14:47:46'),
+(309, 'Pilot Pulpen BPT-P Black', 'DNTH6481', 25, 2000, 2500, 200, '1761774482.png', '2025-10-29 13:40:53', '2025-10-29 14:48:02');
 
 -- --------------------------------------------------------
 
@@ -351,9 +375,9 @@ CREATE TABLE `marketplace_orders` (
 --
 
 INSERT INTO `marketplace_orders` (`id`, `user_id`, `code`, `status`, `pickup_name`, `phone`, `notes`, `total_price`, `created_at`, `updated_at`) VALUES
-(6, 15, 'PO-ZUMMUDYK', 'pending_pickup', 'berlian', '0895701033483', 'ambil jam 1 siang', 21000.00, '2025-09-17 13:37:36', '2025-09-17 13:37:36'),
-(7, 16, 'PO-NCAXTXRA', 'pending_pickup', 'abuya', '08957121223', 'ambil jjam 3 sore', 17500.00, '2025-09-19 05:10:09', '2025-09-19 05:10:09'),
-(8, 15, 'PO-ZO43KWRS', 'pending_pickup', 'berlian', '0895701033483', 'ambil jam 10', 38500.00, '2025-10-07 04:19:44', '2025-10-07 04:19:44');
+(6, 15, 'PO-ZUMMUDYK', 'completed', 'berlian', '0895701033483', 'ambil jam 1 siang', 21000.00, '2025-09-17 13:37:36', '2025-10-29 09:06:11'),
+(7, 16, 'PO-NCAXTXRA', 'completed', 'abuya', '08957121223', 'ambil jjam 3 sore', 17500.00, '2025-09-19 05:10:09', '2025-10-29 09:06:13'),
+(8, 15, 'PO-ZO43KWRS', 'completed', 'berlian', '0895701033483', 'ambil jam 10', 38500.00, '2025-10-07 04:19:44', '2025-10-29 09:06:08');
 
 -- --------------------------------------------------------
 
@@ -582,10 +606,9 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('5VGIiGrL0koxd0SvpUtnIXtL8iWEQY1p1eQ0xX2R', 12, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoidWJWck5mdkhwTzV1bmhvSjlYeTdFeTR1SHVQWGVxam1QSm1pVkluUyI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjE6e3M6MzoidXJsIjtzOjQ3OiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvdHJhbnNhY3Rpb24vb25saW5lLW9yZGVycyI7fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjEyO3M6MjI6IlBIUERFQlVHQkFSX1NUQUNLX0RBVEEiO2E6MDp7fX0=', 1759838983),
-('EUUeIjCKDsuPHt03J7PosCfv0N8MXRikf2d2mJ08', 12, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiYXBvcmpNdFp1dHFiU2xNN2ExZWxjZzFaZzF4aUxSaW9aTlJwVEtnSSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjE6e3M6MzoidXJsIjtzOjQ2OiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvcHVyY2hhc2UtcmVxdWVzdHMvY3JlYXRlIjt9czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTI7czoyMjoiUEhQREVCVUdCQVJfU1RBQ0tfREFUQSI7YTowOnt9fQ==', 1761157825),
-('NzYRLJdshczmmwu5kC4cdUz6V9GxTIGguif8khCU', 12, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiVTF1TE11enFBQWM4ekVzaWtqMHJyOENNeDNYUFdGanBNaXlOd0lISCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjE6e3M6MzoidXJsIjtzOjM3OiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvcHVyY2hhc2Utb3JkZXJzIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTI7czoyMjoiUEhQREVCVUdCQVJfU1RBQ0tfREFUQSI7YTowOnt9fQ==', 1759870098),
-('TM3rvtLh4qiR4gelZUenu09aTE1jma9yJ439OMWx', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoibVR0RUVtZlhTbERDeDc2Y0VoS1VKRTZQR3JGVDdTYUEyZDh6YUNnRCI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyMToiaHR0cDovLzEyNy4wLjAuMTo4MDAwIjt9czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1759835913);
+('P5YKC9pHeGSG9kvn8kadUxAN4OePx6nZHavVIGyk', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiWlJxSllyckxsbXhBNWVIcUdGYkVjRFBtSUgxZVBlNFhBNmRyYVpuRyI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyMToiaHR0cDovLzEyNy4wLjAuMTo4MDAwIjt9czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9sb2dpbiI7fXM6MjI6IlBIUERFQlVHQkFSX1NUQUNLX0RBVEEiO2E6MDp7fX0=', 1761781008),
+('U7THZMyfg1gpEp7Ndd7NA8TlMgfHC9ayxzOBJPsL', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoic2V3S2Z1aDdKVnVSSWNXV084TkhTRUhwT3N4alRXNUp6dFN5NkxCNCI7czoyMjoiUEhQREVCVUdCQVJfU1RBQ0tfREFUQSI7YToxOntzOjI2OiIwMUs4UlZQWlFIQTVaTjMzUUdNWEI4MFE4NCI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1761770962),
+('VF4fI68k5aynZoytAYjPEWNYlSfaN1EKzJZxBlVD', 13, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiMVhSZ3VXNXQwZFBPcklNeDNuQ1RNSGl2OVo5aDhIQmFodEJpMGdaUSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzk6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9jdXN0b21lci9yZWdpc3RlciI7fXM6MjI6IlBIUERFQlVHQkFSX1NUQUNLX0RBVEEiO2E6MTp7czoyNjoiMDFLOFMzUlI1SFZCVEM0WkY0TTMxWFRBVFEiO047fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjEzO30=', 1761779409);
 
 -- --------------------------------------------------------
 
@@ -675,7 +698,12 @@ CREATE TABLE `transactions` (
 INSERT INTO `transactions` (`id`, `user_id`, `channel`, `payment_status`, `pickup_status`, `pickup_code`, `pickup_deadline`, `customer_id`, `invoice`, `invoice_no`, `total`, `discount`, `payment_method_id`, `amount`, `change`, `status`, `note`, `created_at`, `updated_at`) VALUES
 (7, 12, 'pos', 'unpaid', 'waiting', NULL, NULL, NULL, '1709250001', '1', 31500, 0, 1, 31500, 0, 'paid', '(diproses: syafiq Muhammad Alif, 17/09/2025 21:07)', '2025-09-17 14:07:03', '2025-09-17 14:07:03'),
 (8, 12, 'pos', 'unpaid', 'waiting', NULL, NULL, NULL, '1909250001', '1', 3500, 0, 1, 3500, 0, 'paid', '(diproses: syafiq Muhammad Alif, 19/09/2025 12:22)', '2025-09-19 05:22:55', '2025-09-19 05:22:55'),
-(9, 12, 'pos', 'unpaid', 'waiting', NULL, NULL, NULL, '0710250001', '1', 24500, 0, 1, 24500, 0, 'paid', '(diproses: syafiq Muhammad Alif, 07/10/2025 11:47)', '2025-10-07 04:47:52', '2025-10-07 04:47:53');
+(9, 12, 'pos', 'unpaid', 'waiting', NULL, NULL, NULL, '0710250001', '1', 24500, 0, 1, 24500, 0, 'paid', '(diproses: syafiq Muhammad Alif, 07/10/2025 11:47)', '2025-10-07 04:47:52', '2025-10-07 04:47:53'),
+(10, 12, 'online', 'paid', 'picked_up', 'PO-ZO43KWRS', NULL, NULL, '2910250001', '1', 38500, 0, 1, 38500, 0, 'paid', 'Marketplace pickup: berlian (0895701033483)', '2025-10-29 09:06:08', '2025-10-29 09:06:08'),
+(11, 12, 'online', 'paid', 'picked_up', 'PO-ZUMMUDYK', NULL, NULL, '2910250002', '2', 21000, 0, 1, 21000, 0, 'paid', 'Marketplace pickup: berlian (0895701033483)', '2025-10-29 09:06:11', '2025-10-29 09:06:11'),
+(12, 12, 'online', 'paid', 'picked_up', 'PO-NCAXTXRA', NULL, NULL, '2910250003', '3', 17500, 0, 1, 17500, 0, 'paid', 'Marketplace pickup: abuya (08957121223)', '2025-10-29 09:06:13', '2025-10-29 09:06:13'),
+(13, 12, 'pos', 'unpaid', 'waiting', NULL, NULL, NULL, '2910250004', '4', 336000, 0, 1, 336000, 0, 'paid', '(diproses: syafiq Muhammad Alif, 29/10/2025 20:12)', '2025-10-29 13:12:32', '2025-10-29 13:12:33'),
+(14, 12, 'pos', 'unpaid', 'waiting', NULL, NULL, NULL, '2910250005', '5', 875000, 0, 1, 875000, 0, 'paid', '(diproses: syafiq Muhammad Alif, 29/10/2025 20:15)', '2025-10-29 13:15:25', '2025-10-29 13:15:25');
 
 -- --------------------------------------------------------
 
@@ -703,7 +731,17 @@ INSERT INTO `transaction_details` (`id`, `transaction_id`, `item_id`, `qty`, `it
 (13, 7, 308, 4, 3500, 14000, '2025-09-17 14:07:03', '2025-09-17 14:07:03'),
 (14, 8, 308, 1, 3500, 3500, '2025-09-19 05:22:55', '2025-09-19 05:22:55'),
 (15, 9, 307, 2, 3500, 7000, '2025-10-07 04:47:52', '2025-10-07 04:47:52'),
-(16, 9, 308, 5, 3500, 17500, '2025-10-07 04:47:53', '2025-10-07 04:47:53');
+(16, 9, 308, 5, 3500, 17500, '2025-10-07 04:47:53', '2025-10-07 04:47:53'),
+(17, 10, 308, 7, 3500, 24500, '2025-10-29 09:06:08', '2025-10-29 09:06:08'),
+(18, 10, 307, 4, 3500, 14000, '2025-10-29 09:06:08', '2025-10-29 09:06:08'),
+(19, 11, 308, 2, 3500, 7000, '2025-10-29 09:06:11', '2025-10-29 09:06:11'),
+(20, 11, 307, 4, 3500, 14000, '2025-10-29 09:06:11', '2025-10-29 09:06:11'),
+(21, 12, 307, 4, 3500, 14000, '2025-10-29 09:06:13', '2025-10-29 09:06:13'),
+(22, 12, 308, 1, 3500, 3500, '2025-10-29 09:06:13', '2025-10-29 09:06:13'),
+(23, 13, 307, 46, 3500, 161000, '2025-10-29 13:12:33', '2025-10-29 13:12:33'),
+(24, 13, 308, 50, 3500, 175000, '2025-10-29 13:12:33', '2025-10-29 13:12:33'),
+(25, 14, 307, 150, 3500, 525000, '2025-10-29 13:15:25', '2025-10-29 13:15:25'),
+(26, 14, 308, 100, 3500, 350000, '2025-10-29 13:15:25', '2025-10-29 13:15:25');
 
 -- --------------------------------------------------------
 
@@ -981,13 +1019,13 @@ ALTER TABLE `wholesale_prices`
 -- AUTO_INCREMENT for table `absences`
 --
 ALTER TABLE `absences`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=134;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=157;
 
 --
 -- AUTO_INCREMENT for table `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -1029,7 +1067,7 @@ ALTER TABLE `invoices`
 -- AUTO_INCREMENT for table `items`
 --
 ALTER TABLE `items`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=309;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=310;
 
 --
 -- AUTO_INCREMENT for table `item_supplier`
@@ -1107,13 +1145,13 @@ ALTER TABLE `supplier_products`
 -- AUTO_INCREMENT for table `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `transaction_details`
 --
 ALTER TABLE `transaction_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `users`
